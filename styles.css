@@ -259,6 +259,16 @@ body {
   height: calc(100vh - var(--header-height));
   width: 100%;
   overflow: hidden;
+  transition: grid-template-columns 0.25s ease;
+}
+
+.app-layout.is-sidebar-collapsed {
+  grid-template-columns: 0px 1fr;
+}
+
+.app-layout.is-sidebar-collapsed .sidebar {
+  border-right: none;
+  visibility: hidden;
 }
 
 /* ---------- Sidebar ---------- */
@@ -279,7 +289,42 @@ body {
 }
 
 .search-row {
+  margin-bottom: 10px;
+}
+
+/* 熱門群科快速篩選晶片 */
+.dept-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 12px;
+}
+
+.dept-chip {
+  appearance: none;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.dept-chip:hover {
+  background: #e0f2fe;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.dept-chip.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
 }
 
 .search-input {
@@ -483,6 +528,31 @@ body {
   height: 100%;
 }
 
+/* 收合／展開側邊欄浮動按鈕 */
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 12px;
+  left: 52px;
+  z-index: 850;
+  appearance: none;
+  border: 2px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: #e0f2fe;
+  border-color: var(--color-primary);
+}
+
 .map-container {
   width: 100%;
   height: 100%;
@@ -508,11 +578,12 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
-  transition: transform 0.15s ease;
+  transition: scale 0.15s ease, box-shadow 0.15s ease;
 }
 
 .marker-pin:hover {
-  transform: scale(1.18);
+  scale: 1.18;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.45);
 }
 
 .marker-origin {
@@ -812,6 +883,10 @@ body {
   }
 
   .map-legend {
+    display: none;
+  }
+
+  .sidebar-toggle-btn {
     display: none;
   }
 }

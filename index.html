@@ -26,7 +26,7 @@
         <h1>
           雲嘉地區高中職免試入學地圖
           <span class="author-tag">（Teacher Wei 製）</span>
-          <span class="version-badge" aria-label="版本編號 1.2.1">v1.2.1</span>
+          <span class="version-badge" aria-label="版本編號 1.3.0">v1.3.0</span>
         </h1>
         <p class="header-subtitle">固定出發點：<strong id="origin-label">雲林縣立水林國民中學</strong>（點擊學校可查看科別、距離與路線）</p>
       </div>
@@ -41,8 +41,8 @@
     </div>
   </header>
 
-  <div class="app-layout">
-    <aside class="sidebar" aria-label="篩選條件與學校清單">
+  <div id="app-layout" class="app-layout">
+    <aside id="sidebar" class="sidebar" aria-label="篩選條件與學校清單">
       <section class="filter-panel" aria-label="篩選條件">
         <div class="search-row">
           <label for="search-input" class="sr-only">搜尋校名、鄉鎮或科別</label>
@@ -53,6 +53,17 @@
             placeholder="搜尋校名、鄉鎮或科別（例如：電機、餐飲）"
             autocomplete="off"
           />
+        </div>
+
+        <div class="dept-chips" role="group" aria-label="熱門群科快速篩選">
+          <button type="button" class="dept-chip is-active" data-dept-query="" aria-pressed="true">不限群科</button>
+          <button type="button" class="dept-chip" data-dept-query="普通科" aria-pressed="false">普通科</button>
+          <button type="button" class="dept-chip" data-dept-query="電機|電子" aria-pressed="false">電機/電子</button>
+          <button type="button" class="dept-chip" data-dept-query="資訊|資料處理" aria-pressed="false">資訊/資處</button>
+          <button type="button" class="dept-chip" data-dept-query="餐飲|觀光" aria-pressed="false">餐飲/觀光</button>
+          <button type="button" class="dept-chip" data-dept-query="汽車|機械" aria-pressed="false">汽車/機械</button>
+          <button type="button" class="dept-chip" data-dept-query="設計|美工|藝術|動畫" aria-pressed="false">設計/藝術</button>
+          <button type="button" class="dept-chip" data-dept-query="商業|國際貿易|應用英語|會計" aria-pressed="false">商管/外語</button>
         </div>
 
         <div class="filter-grid">
@@ -107,6 +118,16 @@
     </aside>
 
     <main class="map-section" aria-label="互動式學校地圖">
+      <button
+        type="button"
+        id="btn-toggle-sidebar"
+        class="sidebar-toggle-btn"
+        aria-controls="sidebar"
+        aria-expanded="true"
+        title="收合或展開左側學校清單"
+      >
+        ◀ 收合清單
+      </button>
       <div id="map" class="map-container" role="region" aria-label="雲嘉高中職地理位置地圖"></div>
 
       <section class="map-legend" aria-label="地圖圖例">
@@ -120,7 +141,7 @@
         <p class="legend-note">
           底圖：淡藍 雲林縣｜淡綠 嘉義縣｜淡黃 嘉義市<br />
           ※ 通勤時間為依直線距離估算之參考值，實際請以 Google Maps 路線規劃與各校公告為準。<br />
-          版本：v1.2.1 ｜ Teacher Wei 製
+          版本：v1.3.0 ｜ Teacher Wei 製
         </p>
       </section>
     </main>

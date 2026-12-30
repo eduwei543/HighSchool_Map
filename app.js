@@ -293,6 +293,11 @@
   const btnResetFilters = document.getElementById("btn-reset-filters");
   const countyQuickBtns = document.querySelectorAll(".btn-chip[data-county]");
 
+  const appLayoutEl = document.getElementById("app-layout");
+  const btnToggleSidebar = document.getElementById("btn-toggle-sidebar");
+  const deptChips = document.querySelectorAll(".dept-chip[data-dept-query]");
+  let activeDeptQuery = "";
+
   /**
    * 同步頁首快速縣市按鈕與左側縣市下拉選單的選取狀態
    */
@@ -405,6 +410,12 @@
       if (county !== "all" && s.county !== county) return false;
       if (ownership !== "all" && s.ownership !== ownership) return false;
       if (type !== "all" && !s.types.includes(type)) return false;
+
+      if (activeDeptQuery) {
+        const terms = activeDeptQuery.split("|");
+        const deptText = s.departments.join(" ");
+        if (!terms.some((term) => deptText.includes(term))) return false;
+      }
 
       if (keyword) {
         const haystack = [
@@ -525,9 +536,69 @@
     });
 
     schoolListEl.appendChild(fragment);
+    requestAnimationFrame(applyMarkerAntiOverlap);
   }
 
-  // ---------- 縮放顯示符合條件的標記 ----------
+  /**
+   * 輕量像素防重疊（不改變學校真實經緯度，只對目前縮放層級下距離過近的圖標做微小推開）
+   * 虛線與 Google Maps 路線仍使用真實座標
+   */
+  function applyMarkerAntiOverlap() {
+    const minDistPx = 27;
+    const entries = [];
+    markerById.forEach((marker, id) => {
+      const school = enrichedSchools.find((s) => s.id === id);
+      if (!school) return;
+      const pt = map.latLngToContainerPoint([school.lat, school.lon]);
+      entries.push({ marker, x: pt.x, y: pt.y, ox: pt.x, oy: pt.y });
+    });
+
+    // 進行 6 次簡易推斥疊代，讓嘉義市、北港、斗六等密集學校不彼此蓋住
+    for (let iter = 0; iter < 6; iter++) {
+      for (let i = 0; i < entries.length; i++) {
+        for (let j = i + 1; j < entries.length; j++) {
+          const a = entries[i];
+          const b = entries[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let dist = Math.hypot(dx, dy);
+          if (dist < minDistPx) {
+            if (dist < 0.01) {
+              const angle = ((i + j) * 1.1) % (Math.PI * 2);
+              dx = Math.cos(angle);
+              dy = Math.sin(angle);
+              dist = 1;
+            }
+            const push = (minDistPx - dist) * 0.52;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.x -= nx * push;
+            a.y -= ny * push;
+            b.x += nx * push;
+            b.y += ny * push;
+          }
+        }
+      }
+    }
+
+    entries.forEach((e) => {
+      const el = e.marker.getElement();
+      if (!el) return;
+      const pin = el.querySelector(".marker-pin");
+      if (!pin) return;
+      const shiftX = Math.round(e.x - e.ox);
+      const shiftY = Math.round(e.y - e.oy);
+      if (Math.abs(shiftX) <= 1 && Math.abs(shiftY) <= 1) {
+        pin.style.transform = "";
+      } else {
+        pin.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+      }
+    });
+  }
+
+  map.on("zoomend", applyMarkerAntiOverlap);
+
+  // ---------- 縮放顯示符合條件的標記（平滑轉場） ----------
   function fitAllVisibleSchools() {
     const coords = [];
     // 只有「全部縣市」時把水林國中一併納入總覽；單一縣市（如嘉義市）時直接聚焦該縣市學校群
@@ -540,11 +611,15 @@
     });
     if (coords.length > 1) {
       const bounds = L.latLngBounds(coords);
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+      map.flyToBounds(bounds, {
+        padding: [40, 40],
+        maxZoom: 14,
+        duration: 0.65,
+      });
     } else if (coords.length === 1) {
-      map.setView(coords[0], 13);
+      map.flyTo(coords[0], 13, { duration: 0.55 });
     } else {
-      map.setView([origin.lat, origin.lon], 12);
+      map.flyTo([origin.lat, origin.lon], 12, { duration: 0.55 });
     }
   }
 
@@ -568,6 +643,32 @@
     });
   });
 
+  deptChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeDeptQuery = chip.dataset.deptQuery || "";
+      deptChips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
+      render();
+      fitAllVisibleSchools();
+    });
+  });
+
+  if (btnToggleSidebar && appLayoutEl) {
+    btnToggleSidebar.addEventListener("click", () => {
+      const collapsed = appLayoutEl.classList.toggle("is-sidebar-collapsed");
+      btnToggleSidebar.setAttribute("aria-expanded", String(!collapsed));
+      btnToggleSidebar.textContent = collapsed ? "▶ 展開清單" : "◀ 收合清單";
+      // 等側邊欄動畫完成後重算地圖尺寸，避免邊緣底圖未補齊
+      setTimeout(() => {
+        map.invalidateSize();
+        applyMarkerAntiOverlap();
+      }, 280);
+    });
+  }
+
   btnFitAll.addEventListener("click", () => {
     countySelect.value = "all";
     syncHeaderCountyButtons();
@@ -582,6 +683,12 @@
 
   btnResetFilters.addEventListener("click", () => {
     searchInput.value = "";
+    activeDeptQuery = "";
+    deptChips.forEach((c) => {
+      const isDefault = c.dataset.deptQuery === "";
+      c.classList.toggle("is-active", isDefault);
+      c.setAttribute("aria-pressed", String(isDefault));
+    });
     countySelect.value = "all";
     ownershipSelect.value = "all";
     typeSelect.value = "all";
