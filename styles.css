@@ -1,0 +1,757 @@
+/* =========================================================
+   雲嘉地區高中職免試入學地圖 - 樣式表（桌機／課堂投影最佳化）
+   大字體、高對比、清楚視覺層級
+   ========================================================= */
+
+:root {
+  --bg-page: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #cbd5e1;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* 學校分類高對比色 */
+  --color-origin: #b91c1c;
+  --color-public-general: #1d4ed8;
+  --color-public-vocational: #0f766e;
+  --color-private: #c2410c;
+
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #1e40af;
+  --focus-ring: #2563eb;
+
+  --header-height: 76px;
+  --sidebar-width: 440px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  color: var(--text-main);
+  background: var(--bg-page);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 2000;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  height: var(--header-height);
+  padding: 0 20px;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1000;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-badge {
+  background: #dc2626;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.header-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #b91c1c;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--color-public-general);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.btn-link:hover {
+  background: #eff6ff;
+}
+
+/* ---------- Layout ---------- */
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  height: calc(100vh - var(--header-height));
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--bg-surface);
+  border-right: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.filter-panel {
+  padding: 16px;
+  background: var(--bg-subtle);
+  border-bottom: 2px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.search-row {
+  margin-bottom: 12px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: var(--radius-sm);
+}
+
+.search-input::placeholder {
+  color: #64748b;
+}
+
+.search-input:focus {
+  border-color: var(--focus-ring);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.filter-field select {
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-main);
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.filter-footer {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-count {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ---------- School List ---------- */
+.school-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.school-card {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid var(--border-color);
+  border-left-width: 8px;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.school-card:hover {
+  background: #f8fafc;
+  box-shadow: var(--shadow-sm);
+}
+
+.school-card.is-selected {
+  background: #eff6ff;
+  border-color: var(--focus-ring);
+  box-shadow: var(--shadow-sm);
+}
+
+.school-card.cat-public-general {
+  border-left-color: var(--color-public-general);
+}
+
+.school-card.cat-public-vocational {
+  border-left-color: var(--color-public-vocational);
+}
+
+.school-card.cat-private {
+  border-left-color: var(--color-private);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.card-distance {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.badge-public-general {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-public-vocational {
+  background: #ccfbf1;
+  color: #115e59;
+}
+
+.badge-private {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.card-meta {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.card-depts {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Map Section ---------- */
+.map-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  background: #dbeafe;
+}
+
+/* 自訂圖標 */
+.school-marker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.marker-pin:hover {
+  transform: scale(1.18);
+}
+
+.marker-origin {
+  width: 36px;
+  height: 36px;
+  background: var(--color-origin);
+  font-size: 16px;
+  border-width: 4px;
+}
+
+.marker-public-general {
+  background: var(--color-public-general);
+}
+
+.marker-public-vocational {
+  background: var(--color-public-vocational);
+}
+
+.marker-private {
+  background: var(--color-private);
+}
+
+/* 同心距離圈標籤 */
+.distance-ring-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.distance-ring-label span {
+  background: rgba(255, 255, 255, 0.92);
+  color: #334155;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* 鄉鎮名稱標籤（精簡粉彩底圖專用） */
+.township-label {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.township-label span {
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 rgba(255, 255, 255, 0.95),
+     1px -1px 0 rgba(255, 255, 255, 0.95),
+    -1px  1px 0 rgba(255, 255, 255, 0.95),
+     1px  1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.township-label.is-city span {
+  color: #92400e;
+  font-size: 0.98rem;
+  font-weight: 900;
+}
+
+.township-label.is-origin-town span {
+  color: #991b1b;
+  font-weight: 900;
+}
+
+/* Leaflet Popup 大字體與高可讀性 */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  min-width: 290px;
+  max-width: 360px;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.popup-title {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.popup-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.popup-info {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.94rem;
+}
+
+.popup-info li {
+  margin-bottom: 4px;
+}
+
+.popup-distance-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.popup-depts-title {
+  margin: 8px 0 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.popup-dept-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.dept-tag {
+  font-size: 0.82rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.popup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 120px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+.popup-btn-route {
+  background: #1d4ed8;
+  color: #ffffff !important;
+}
+
+.popup-btn-route:hover {
+  background: #1e40af;
+}
+
+.popup-btn-web {
+  background: #e2e8f0;
+  color: #0f172a !important;
+}
+
+.popup-btn-web:hover {
+  background: #cbd5e1;
+}
+
+.popup-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* ---------- Map Legend ---------- */
+.map-legend {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  z-index: 800;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-md);
+  max-width: 280px;
+}
+
+.map-legend h2 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.map-legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+}
+
+.dot-origin {
+  background: var(--color-origin);
+}
+
+.dot-public-general {
+  background: var(--color-public-general);
+}
+
+.dot-public-vocational {
+  background: var(--color-public-vocational);
+}
+
+.dot-private {
+  background: var(--color-private);
+}
+
+.legend-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---------- 簡易窄螢幕相容 ---------- */
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46% 54%;
+  }
+
+  .sidebar {
+    order: 2;
+    border-right: none;
+    border-top: 2px solid var(--border-color);
+  }
+
+  .map-section {
+    order: 1;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 14px;
+  }
+
+  .app-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .header-subtitle {
+    font-size: 0.82rem;
+    white-space: normal;
+  }
+
+  .map-legend {
+    display: none;
+  }
+}

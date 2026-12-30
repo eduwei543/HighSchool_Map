@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雲嘉地區高中職免試入學地圖（Teacher Wei 製）｜水林國中出發</title>
+  <meta name="description" content="協助國中三年級學生快速查詢雲林縣與嘉義縣市公私立高中職地理位置、開設科別、與水林國中之距離及 Google Maps 路線規劃。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#school-list" class="skip-link">跳至學校清單</a>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-badge" aria-hidden="true">地圖</div>
+      <div>
+        <h1>雲嘉地區高中職免試入學地圖 <span style="font-size:0.75em;font-weight:500;color:#cbd5e1;">（Teacher Wei 製）</span></h1>
+        <p class="header-subtitle">固定出發點：<strong id="origin-label">雲林縣立水林國民中學</strong>（點擊學校可查看科別、距離與路線）</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="btn-fit-all" class="btn btn-secondary">顯示全部學校</button>
+      <button type="button" id="btn-focus-origin" class="btn btn-primary">回到水林國中</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="篩選條件與學校清單">
+      <section class="filter-panel" aria-label="篩選條件">
+        <div class="search-row">
+          <label for="search-input" class="sr-only">搜尋校名、鄉鎮或科別</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋校名、鄉鎮或科別（例如：電機、餐飲）"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="filter-county">縣市</label>
+            <select id="filter-county">
+              <option value="all">全部縣市</option>
+              <option value="雲林縣">雲林縣</option>
+              <option value="嘉義市">嘉義市</option>
+              <option value="嘉義縣">嘉義縣</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-ownership">公私立</label>
+            <select id="filter-ownership">
+              <option value="all">全部</option>
+              <option value="公立">公立</option>
+              <option value="私立">私立</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-type">學校類型</label>
+            <select id="filter-type">
+              <option value="all">全部類型</option>
+              <option value="普通型">普通型高中</option>
+              <option value="技術型">技術型高中（高職）</option>
+              <option value="綜合型">綜合型高中</option>
+              <option value="實驗型">實驗／藝術型</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="sort-by">排序方式</label>
+            <select id="sort-by">
+              <option value="distance">距離由近到遠</option>
+              <option value="county">依縣市與校名</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <p id="result-count" class="result-count" aria-live="polite">載入學校資料中…</p>
+          <button type="button" id="btn-reset-filters" class="btn-link">清除篩選</button>
+        </div>
+      </section>
+
+      <div id="school-list" class="school-list" tabindex="-1" aria-label="符合條件的學校列表">
+        <!-- 由 app.js 動態產生 -->
+      </div>
+    </aside>
+
+    <main class="map-section" aria-label="互動式學校地圖">
+      <div id="map" class="map-container" role="region" aria-label="雲嘉高中職地理位置地圖"></div>
+
+      <section class="map-legend" aria-label="地圖圖例">
+        <h2>圖例說明</h2>
+        <ul>
+          <li><span class="legend-dot dot-origin" aria-hidden="true"></span>水林國中（固定出發點）</li>
+          <li><span class="legend-dot dot-public-general" aria-hidden="true"></span>公立普通／綜合／實驗高中</li>
+          <li><span class="legend-dot dot-public-vocational" aria-hidden="true"></span>公立技術型高中（高職）</li>
+          <li><span class="legend-dot dot-private" aria-hidden="true"></span>私立高中職</li>
+        </ul>
+        <p class="legend-note">
+          底圖：淡藍 雲林縣｜淡綠 嘉義縣｜淡黃 嘉義市<br />
+          ※ 通勤時間為依直線距離估算之參考值，實際請以 Google Maps 路線規劃與各校公告為準。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="townships.js"></script>
+  <script src="schools.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
