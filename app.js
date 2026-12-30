@@ -261,7 +261,7 @@
     <div>
       <h3 class="popup-title">${escapeHtml(origin.name)}</h3>
       <div class="popup-badges">
-        <span class="badge" style="background:#fee2e2;color:#991b1b;">固定出發點</span>
+        <span class="badge" style="background:#ede9fe;color:#4c1d95;">固定出發點</span>
         <span class="badge">${escapeHtml(origin.county)}${escapeHtml(origin.district)}</span>
       </div>
       <ul class="popup-info">
@@ -359,10 +359,10 @@
         [school.lat, school.lon],
       ],
       {
-        color: "#dc2626",
+        color: "#5b21b6",
         weight: 3,
         dashArray: "8, 8",
-        opacity: 0.8,
+        opacity: 0.85,
       }
     ).addTo(map);
 

@@ -4,30 +4,46 @@
    ========================================================= */
 
 :root {
-  --bg-page: #f1f5f9;
+  --bg-page: #f0f6f8;
   --bg-surface: #ffffff;
-  --bg-subtle: #f8fafc;
+  --bg-subtle: #f4f8fa;
   --border-color: #cbd5e1;
-  --text-main: #0f172a;
+  --text-main: #1e293b;
   --text-secondary: #334155;
   --text-muted: #475569;
 
+  /* 介面主色：清爽青藍 + 溫潤靛紫（避免死黑與刺眼紅色） */
+  --header-bg-start: #155e75;
+  --header-bg-end: #1d6f8a;
+  --color-origin: #5b21b6;
+  --color-origin-hover: #4c1d95;
+  --color-origin-bg: #f5f3ff;
+  --color-origin-border: #c4b5fd;
+
   /* 學校分類高對比色 */
-  --color-origin: #b91c1c;
   --color-public-general: #1d4ed8;
   --color-public-vocational: #0f766e;
   --color-private: #c2410c;
 
-  --color-primary: #1e3a8a;
-  --color-primary-hover: #1e40af;
+  --color-primary: #155e75;
+  --color-primary-hover: #164e63;
   --focus-ring: #2563eb;
 
   --header-height: 76px;
   --sidebar-width: 440px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --shadow-sm: 0 2px 6px rgba(21, 94, 117, 0.08);
+  --shadow-md: 0 8px 24px rgba(21, 94, 117, 0.14);
+}
+
+@media (forced-colors: active) {
+  .marker-pin,
+  .school-card,
+  .btn,
+  .version-badge {
+    border: 2px solid ButtonText;
+  }
 }
 
 *,
@@ -85,7 +101,7 @@ body {
 .app-header {
   height: var(--header-height);
   padding: 0 20px;
-  background: #0f172a;
+  background: linear-gradient(135deg, var(--header-bg-start), var(--header-bg-end));
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -104,8 +120,9 @@ body {
 }
 
 .brand-badge {
-  background: #dc2626;
-  color: #fff;
+  background: #0e7490;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
   font-weight: 900;
   font-size: 0.95rem;
   padding: 8px 12px;
@@ -116,16 +133,37 @@ body {
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 900;
   letter-spacing: 0.02em;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.author-tag {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: #e0f2fe;
+}
+
+.version-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
 .header-subtitle {
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   font-size: 0.92rem;
-  color: #e2e8f0;
+  color: #e0f2fe;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -157,21 +195,21 @@ body {
 }
 
 .btn-primary {
-  background: #dc2626;
+  background: var(--color-origin);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: #b91c1c;
+  background: var(--color-origin-hover);
 }
 
 .btn-secondary {
   background: #ffffff;
-  color: #0f172a;
+  color: var(--color-primary);
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
+  background: #e0f2fe;
 }
 
 .btn-link {
@@ -350,9 +388,9 @@ body {
 .card-distance {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #991b1b;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  color: var(--color-origin-hover);
+  background: var(--color-origin-bg);
+  border: 1px solid var(--color-origin-border);
   padding: 3px 8px;
   border-radius: 999px;
   white-space: nowrap;
@@ -523,7 +561,7 @@ body {
 }
 
 .township-label.is-origin-town span {
-  color: #991b1b;
+  color: #4c1d95;
   font-weight: 900;
 }
 
@@ -569,9 +607,9 @@ body {
 }
 
 .popup-distance-box {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #7f1d1d;
+  background: var(--color-origin-bg);
+  border: 1px solid var(--color-origin-border);
+  color: var(--color-origin-hover);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   margin-bottom: 10px;
