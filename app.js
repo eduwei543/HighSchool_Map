@@ -527,16 +527,22 @@
     schoolListEl.appendChild(fragment);
   }
 
-  // ---------- 縮放顯示全部標記 ----------
+  // ---------- 縮放顯示符合條件的標記 ----------
   function fitAllVisibleSchools() {
-    const coords = [[origin.lat, origin.lon]];
+    const coords = [];
+    // 只有「全部縣市」時把水林國中一併納入總覽；單一縣市（如嘉義市）時直接聚焦該縣市學校群
+    if (countySelect.value === "all") {
+      coords.push([origin.lat, origin.lon]);
+    }
     markerById.forEach((marker) => {
       const ll = marker.getLatLng();
       coords.push([ll.lat, ll.lng]);
     });
     if (coords.length > 1) {
       const bounds = L.latLngBounds(coords);
-      map.fitBounds(bounds, { padding: [28, 28] });
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+    } else if (coords.length === 1) {
+      map.setView(coords[0], 13);
     } else {
       map.setView([origin.lat, origin.lon], 12);
     }
