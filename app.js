@@ -291,6 +291,22 @@
   const btnFitAll = document.getElementById("btn-fit-all");
   const btnFocusOrigin = document.getElementById("btn-focus-origin");
   const btnResetFilters = document.getElementById("btn-reset-filters");
+  const countyQuickBtns = document.querySelectorAll(".btn-chip[data-county]");
+
+  /**
+   * 同步頁首快速縣市按鈕與左側縣市下拉選單的選取狀態
+   */
+  function syncHeaderCountyButtons() {
+    const activeCounty = countySelect.value;
+    countyQuickBtns.forEach((btn) => {
+      const isMatch = btn.dataset.county === activeCounty;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+    const isAll = activeCounty === "all";
+    btnFitAll.classList.toggle("is-active", isAll);
+    btnFitAll.setAttribute("aria-pressed", String(isAll));
+  }
 
   originLabelEl.textContent = origin.name;
 
@@ -529,6 +545,7 @@
   // ---------- 事件監聽 ----------
   searchInput.addEventListener("input", render);
   countySelect.addEventListener("change", () => {
+    syncHeaderCountyButtons();
     render();
     fitAllVisibleSchools();
   });
@@ -536,7 +553,21 @@
   typeSelect.addEventListener("change", render);
   sortSelect.addEventListener("change", render);
 
-  btnFitAll.addEventListener("click", fitAllVisibleSchools);
+  countyQuickBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      countySelect.value = btn.dataset.county;
+      syncHeaderCountyButtons();
+      render();
+      fitAllVisibleSchools();
+    });
+  });
+
+  btnFitAll.addEventListener("click", () => {
+    countySelect.value = "all";
+    syncHeaderCountyButtons();
+    render();
+    fitAllVisibleSchools();
+  });
 
   btnFocusOrigin.addEventListener("click", () => {
     map.flyTo([origin.lat, origin.lon], 13, { duration: 0.5 });
@@ -549,11 +580,13 @@
     ownershipSelect.value = "all";
     typeSelect.value = "all";
     sortSelect.value = "distance";
+    syncHeaderCountyButtons();
     render();
     fitAllVisibleSchools();
   });
 
   // ---------- 初次載入 ----------
+  syncHeaderCountyButtons();
   render();
   fitAllVisibleSchools();
 })();

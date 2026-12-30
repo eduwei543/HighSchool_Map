@@ -212,6 +212,28 @@ body {
   background: #e0f2fe;
 }
 
+.btn-secondary.is-active {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.btn-chip {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  padding: 9px 13px;
+}
+
+.btn-chip:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.btn-chip.is-active {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
 .btn-link {
   appearance: none;
   border: none;
